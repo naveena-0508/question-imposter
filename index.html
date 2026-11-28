@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Imposter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>🎭 Question Imposter</h1>
+
+        <button id="sound-toggle" onclick="toggleSound()">
+            🔊 SOUND ON
+        </button>
+
+        <p>One question. One imposter. Can you find them?</p>
+
+        <div id="home-screen">
+            <button onclick="showSetup()">START GAME</button>
+        </div>
+
+        <div id="setup-screen" class="hidden">
+
+            <h2>Who's Playing?</h2>
+            <p>Add everyone who is joining the game.</p>
+
+            <div id="player-list"></div>
+
+            <div class="add-player">
+                <input
+                    type="text"
+                    id="player-name"
+                    placeholder="Enter player name"
+                    maxlength="25"
+                >
+                <button onclick="addPlayer()">ADD</button>
+            </div>
+
+            <p id="player-count">Players: 0</p>
+
+            <div class="imposter-settings">
+                <label for="imposter-count">Number of imposters:</label>
+                <select id="imposter-count">
+                    <option value="1">1 Imposter</option>
+                    <option value="2">2 Imposters</option>
+                    <option value="3">3 Imposters</option>
+                </select>
+            </div>
+
+            <p id="error-message"></p>
+
+            <button type="button" onclick="beginGame()">CONTINUE</button>
+            <button class="back-button" onclick="goHome()">BACK</button>
+
+        </div>
+
+    </div>
+
+<div id="question-screen" class="hidden">
+
+    <h2>🔐 Secret Questions</h2>
+
+    <p id="round-message"></p>
+
+    <p id="turn-message"></p>
+
+    <div id="question-card">
+        <div id="hidden-question">
+            <h2>🔒 Your question is ready!</h2>
+            <p>Make sure nobody else is looking.</p>
+            <button onclick="revealQuestion()">
+                REVEAL MY QUESTION
+            </button>
+        </div>
+
+        <div id="visible-question" class="hidden">
+            <h2>Your secret question:</h2>
+            <h3 id="question-text"></h3>
+            <button onclick="hideQuestion()">
+                HIDE & PASS
+            </button>
+        </div>
+    </div>
+
+</div>
+
+
+    
+
+<div id="discussion-screen" class="hidden">
+
+    <div id="round-progress">
+        <span id="round-number">ROUND 1</span>
+        <span id="players-remaining">PLAYERS REMAINING: 5</span>
+    </div>
+
+    <h2>🗣️ Discussion Time!</h2>
+
+    <p>Everyone has received their secret questions.</p>
+
+    <div id="discussion-card">
+        <h3>Who do you think is the imposter?</h3>
+        <p>Discuss your answers. Pay attention to everyone's explanations!</p>
+    </div>
+
+    <button onclick="startVoting()">
+        READY TO VOTE
+    </button>
+
+</div>
+
+
+<!-- VOTING SCREEN -->
+
+<div id="voting-screen" class="hidden">
+
+    <h2>🗳️ Time to Vote!</h2>
+
+    <div id="voter-ready">
+        <p id="voter-message"></p>
+        <p>Make sure nobody else is looking!</p>
+
+        <button onclick="revealVotingOptions()">
+            READY TO VOTE
+        </button>
+    </div>
+
+    <div id="private-voting" class="hidden">
+
+        <h3>Who is the imposter?</h3>
+
+        <div id="voting-options"></div>
+
+        <p id="vote-message"></p>
+
+    </div>
+
+</div>
+
+<!-- VOTING RESULTS -->
+<div id="voting-results-screen" class="hidden">
+
+    <h2>📊 Voting Results</h2>
+
+    <div id="vote-results"></div>
+
+    <button onclick="continueToElimination()">
+        CONTINUE
+    </button>
+
+</div>
+<!-- ELIMINATION SCREEN -->
+<div id="elimination-screen" class="hidden">
+
+    <h2>🚨 Elimination Results</h2>
+
+    <div id="elimination-card">
+        <h3 id="elimination-message"></h3>
+    </div>
+
+    <button id="elimination-button" onclick="nextRound()">
+        CONTINUE
+    </button>
+
+</div>
+
+
+<!-- GAME OVER SCREEN -->
+<div id="game-over-screen" class="hidden">
+
+    <h2>🏆 Game Over!</h2>
+
+    <h3 id="winner-message"></h3>
+
+    <div class="reveal-section">
+        <h3>🎭 The Imposters</h3>
+        <div id="imposter-reveal"></div>
+    </div>
+
+    <div class="reveal-section">
+        <h3>👥 Regular Players</h3>
+        <div id="regular-reveal"></div>
+    </div>
+
+    <div class="reveal-section">
+        <h3>❌ Eliminated Players</h3>
+        <div id="eliminated-reveal"></div>
+    </div>
+
+    <div class="reveal-section">
+        <h3>🎉 Surviving Players</h3>
+        <div id="survivor-reveal"></div>
+    </div>
+
+    <button onclick="location.reload()">
+        PLAY AGAIN
+    </button>
+
+</div>
+
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>
